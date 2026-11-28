@@ -1,6 +1,7 @@
 % Rebuilt from global_nonlocal_magic_revised.pdf (28 November 2026) in REVTeX 4.2.
 % Compile with: pdflatex global_nonlocal_magic.tex (twice). No BibTeX run is needed.
-\documentclass[aps,pra,onecolumn,notitlepage,nofootinbib,superscriptaddress]{revtex4-2}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[aps,pra,11pt,onecolumn,notitlepage,nofootinbib]{revtex4-2}
 
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
@@ -20,6 +21,8 @@
 \newcommand{\spec}{\operatorname{spec}}
 \newcommand{\linspan}{\operatorname{span}}
 \newcommand{\proofpart}[1]{\medskip\noindent\textbf{#1}\quad}
+
+\emergencystretch=1.5em
 
 \begin{document}
 
@@ -424,8 +427,8 @@ support patterns.
 
 % AUTHOR: the repository below is currently private. Make it public before submitting,
 % or referees will not be able to open the link.
-The scripts described here and their recorded outputs are available at
-\url{https://github.com/dlowzzxx/global-nonlocal-magic}. The script \texttt{verify.py}
+The scripts described here and their recorded outputs are available
+online.\footnote{\url{https://github.com/dlowzzxx/global-nonlocal-magic}} The script \texttt{verify.py}
 enumerates all $4^{5}$ phase-free strings and verifies every support and flattening. An
 optional numerical mode constructs signed coefficients, tests 1,000 random and near-identity
 rotation sets and runs 24 local numerical optimizations across three logical states. A separate
@@ -459,7 +462,7 @@ the phase-free stabilizer and logical cosets: the fifth cyclic generator is the 
 four given generators modulo phase, and the three logical strings are cyclically invariant.
 
 \begin{center}
-\begin{tabular}{ccc@{\qquad\quad}ccc}
+\begin{tabular}{c@{\quad}c@{\quad}c@{\qquad\qquad}c@{\quad}c@{\quad}c}
 \toprule
 Representative & Coset & Orbit size & Representative & Coset & Orbit size\\
 \midrule
@@ -487,7 +490,7 @@ sites 123 or 124. In the table below the entry $ABC\,(L)$ means that row label $
 logical coset $L$. The remaining column sites, in increasing order, are 45 and 35 respectively.
 
 \begin{center}
-\begin{tabular}{ccc}
+\begin{tabular}{c@{\qquad}c@{\qquad}c}
 \toprule
 Column label & Row sites 123 & Row sites 124\\
 \midrule
