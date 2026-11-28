@@ -1,0 +1,558 @@
+% Rebuilt from global_nonlocal_magic_revised.pdf (28 November 2026) in REVTeX 4.2.
+% Compile with: pdflatex global_nonlocal_magic.tex (twice). No BibTeX run is needed.
+\documentclass[aps,pra,onecolumn,notitlepage,nofootinbib,superscriptaddress]{revtex4-2}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\tp}{\mathsf{T}}
+\newcommand{\MNL}{M_{\mathrm{NL}}}
+\newcommand{\Mbp}{M_{\mathrm{bp}}^{A|A^{c}}}
+\newcommand{\Gd}{G_{\mathrm{d}}}
+\newcommand{\Go}{G_{\mathrm{o}}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\linspan}{\operatorname{span}}
+\newcommand{\proofpart}[1]{\medskip\noindent\textbf{#1}\quad}
+
+\begin{document}
+
+\title{Exact global non-local magic of five-qubit absolutely maximally entangled states}
+
+\author{Erin Krasniqi}
+\email{ek3907@g.rit.edu}
+\affiliation{Independent researcher}
+
+\date{28 November 2026}
+
+\begin{abstract}
+We solve the order-two stabilizer R\'enyi entropy minimization over products of single-qubit
+unitaries for every pure state of the five-qubit perfect code. For logical Bloch coordinates
+$(x,y,z)$, the minimum is $-\log_2[(1+x^4+y^4+z^4)/2]$, and every minimizing frame differs from
+the physical Pauli frame by local Clifford transformations. A uniform bound on the fourth
+Pauli moment proves global optimality by controlling the gain in five-body correlations
+by the loss in four-body stabilizer correlations. Combined with the classification of
+five-qubit absolutely maximally entangled (AME) states, the result evaluates global non-local
+magic throughout this family, directly from a three-body correlation tensor. All physical
+bipartitions nevertheless have zero bipartite non-local magic. We prove that five qubits
+are the minimum size for this separation, and obtain exact extensive amplification and
+fixed-spectrum dynamics.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Stabilizer R\'enyi entropy quantifies nonstabilizerness relative to a Pauli basis~\cite{Leone2022}.
+Minimization over local unitaries removes the dependence on the local choice of
+frame~\cite{Cao2025,Qian2025,Huang2026}. The answer depends on which physical subsystems may be
+treated as a single party. For bipartite pure states, the optimized quantity is determined by
+the Schmidt spectrum~\cite{Huang2026}; in particular, a flat spectrum with power-of-two rank has
+zero bipartite non-local magic. Huang, Chen and Yao also show equality of bipartite and global
+non-local magic for generalized GHZ states. It is natural to ask whether the complete
+collection of bipartite zero tests determines the zero set of the global quantity, and how
+much global magic can be missed.
+
+Five-qubit AME states are a useful test: all their reduced-state spectra agree, yet they form
+infinitely many local-unitary (LU) classes~\cite{Ramadas2025,Tan2026}. Tan proves that each is
+LU-equivalent to a point in the five-qubit perfect code~\cite{Tan2026}. Neither this LU
+classification nor the flat-spectrum criterion is new here. The central result is instead an
+exact global optimization: for each logical codeword the original Pauli frame is already
+optimal, with a strict penalty for any non-Clifford one-site frame. This establishes a minimal
+separation of the bipartite and global quantities and gives a three-body correlator formula
+that avoids numerical minimization. The proof uses explicit Pauli support data and elementary
+matrix inequalities, rather than polynomial LU orbit separation.
+
+\section{Definitions and the minimal system size}
+
+Let $\mathcal{P}_n=\{I,X,Y,Z\}^{\otimes n}$ denote the Hermitian Pauli strings with no overall
+signs. For a normalized pure state define
+\begin{equation}
+F(\psi)=\sum_{P\in\mathcal{P}_n}\langle\psi|P|\psi\rangle^{4},\qquad
+M_2(\psi)=-\log_2\bigl[2^{-n}F(\psi)\bigr].
+\label{eq:F}
+\end{equation}
+For a nontrivial bipartition $A|A^{c}$ and the fixed physical one-qubit tensor factors,
+respectively, let
+\begin{align}
+\Mbp(\psi)&=\min_{U_A,U_{A^{c}}}M_2\bigl((U_A\otimes U_{A^{c}})|\psi\rangle\bigr),
+\label{eq:Mbp}\\
+\MNL(\psi)&=\min_{U_i\in U(2)}M_2\bigl((\otimes_{i=1}^{n}U_i)|\psi\rangle\bigr).
+\label{eq:MNL}
+\end{align}
+The first minimum permits arbitrary unitaries on each side of the cut. The second permits only
+one-site unitaries. We use the global quantity of Ref.~\cite{Huang2026}, not the
+inclusion--exclusion multipartite functional of Ref.~\cite{Malvimat2026}. The indexed spectral
+family is $\mathcal{D}(\psi)=(\spec\rho_A)_{A\subseteq[n]}$, including zero eigenvalues with
+their multiplicities.
+
+\begin{lemma}[Zero criterion]\label{lem:zero}
+For a pure state, $\Mbp=0$ if and only if its nonzero squared Schmidt coefficients across
+$A|A^{c}$ are all equal and their number is a power of two. Moreover, $\MNL=0$ if and only if
+the state is one-site-LU equivalent to a stabilizer state.
+\end{lemma}
+
+\begin{proof}
+Pauli orthogonality and purity give $\sum_P\langle P\rangle^{2}=2^{n}$. Since
+$|\langle P\rangle|\le 1$, equality $F=2^{n}$ holds exactly when each expectation is zero or of
+unit magnitude. The $2^{n}$ signed Paulis with unit expectation stabilize the state, commute,
+and form a maximal stabilizer group. Thus $M_2=0$ exactly on pure stabilizer
+states~\cite{Leone2022}. The minima are attained by continuity and compactness. Partial tracing
+a stabilizer projector leaves a scalar multiple of the projector of the subgroup supported on
+the retained qubits, giving a flat nonzero spectrum of power-of-two rank. Conversely, a flat
+Schmidt spectrum of rank $2^{r}$ can be mapped by grouped unitaries to $r$ Bell pairs with
+product ancillas. This proves both claims.
+\end{proof}
+
+\begin{theorem}[No separation below five qubits]\label{thm:four}
+For any pure state on at most four qubits, if $\Mbp=0$ for every nontrivial cut, then
+$\MNL=0$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:zero}, a one-qubit reduction is either pure or maximally mixed. A pure factor
+can be removed: all cut spectra of the remaining state retain the flat-power-of-two property,
+and a pure one-qubit factor is LU-equivalent to $|0\rangle$. We therefore induct on the number
+of qubits, assuming all one-qubit reductions are maximally mixed. The two-qubit case is a Bell
+pair.
+
+A two-qubit density matrix with maximally mixed marginals has the form
+$(I\otimes I+\sum_{a,b=1}^{3}t_{ab}\,\sigma_a\otimes\sigma_b)/4$ for a real matrix $t$. Signed
+singular-value decomposition uses two proper rotations to diagonalize $t$; hence local
+unitaries make the density matrix Bell diagonal. If it is a rank-two flat state, its support is
+the span of two Bell states. A local Pauli maps one to $|\Phi^{+}\rangle$, and a simultaneous
+conjugate Clifford on the two sites maps the other to $|\Phi^{-}\rangle$. The support becomes
+$\linspan\{|00\rangle,|11\rangle\}$. For three qubits, applying this to a two-qubit reduction
+and using the Schmidt decomposition of its purification yields a GHZ state up to one-site
+unitaries.
+
+For four qubits, not every two-qubit reduction can be maximally mixed~\cite{Higuchi2000}. To
+see this directly, let $W_i$ swap site $i$ between two copies of the state. The product
+$\prod_{i=1}^{4}(I-W_i)$ is positive semidefinite. Its expectation is
+$\sum_{A}(-1)^{|A|}\Tr\rho_A^{2}$ by the swap identity. Under the assumed AME(4,2) spectra this
+would equal $1-4/2+6/4-4/2+1=-1/2$, a contradiction. Thus some two-versus-two cut has rank one
+or two. Rank one gives two Bell pairs. In rank two, the support reduction above applies to both
+sides, which may be denoted 12 and 34. The state becomes
+\begin{equation}
+|\psi\rangle=2^{-1/2}\sum_{a,b=0}^{1}V_{ab}\,|aa\rangle|bb\rangle,\qquad V\in U(2).
+\label{eq:V}
+\end{equation}
+The squared Schmidt coefficients across $13|24$ are the four numbers $|V_{ab}|^{2}/2$. A
+$2\times 2$ unitary has either two or four nonzero entries. Flatness forces it to be monomial
+or to have all four magnitudes $1/\sqrt{2}$. Row and column phases are physical one-site
+phases, and row and column permutations are simultaneous bit flips within a pair. Thus $V$
+reduces to $I$ or the Hadamard matrix. The resulting states are $\mathrm{GHZ}_4$ or
+\begin{equation}
+\tfrac{1}{2}\bigl(|0000\rangle+|0011\rangle+|1100\rangle-|1111\rangle\bigr),
+\label{eq:cz}
+\end{equation}
+which is obtained from two Bell pairs by a controlled-$Z$. Both are stabilizer states.
+Lemma~\ref{lem:zero} completes the proof.
+\end{proof}
+
+\section{The five-qubit code and its correlation tensors}
+
+Consider the standard $[[5,1,3]]$ code~\cite{Laflamme1996} with generators
+\begin{equation}
+g_1=XZZXI,\quad g_2=IXZZX,\quad g_3=XIXZZ,\quad g_4=ZXIXZ,
+\label{eq:gens}
+\end{equation}
+and logical Paulis $\bar{X}=XXXXX$, $\bar{Z}=ZZZZZ$, $\bar{Y}=i\bar{X}\bar{Z}=YYYYY$. For a
+pure logical state let
+$(x,y,z)=(\langle\bar{X}\rangle,\langle\bar{Y}\rangle,\langle\bar{Z}\rangle)$ and
+$q=x^{4}+y^{4}+z^{4}$. Then $x^{2}+y^{2}+z^{2}=1$ and $1/3\le q\le 1$.
+
+For each subset $S$, write $T_S$ for the real tensor of expectation values of strings with
+support exactly $S$, indexed by nonidentity Pauli labels at its sites. A product of physical
+unitaries rotates each index by a matrix $R_i\in SO(3)$; the support is unchanged. Let $F_S$ be
+the entrywise fourth moment of the rotated tensor and $F_w=\sum_{|S|=w}F_S$. The following
+lemma records the discrete structure; Appendix~\ref{app:certificate} gives a finite certificate
+entirely within the paper.
+
+\begin{lemma}[Pauli support structure]\label{lem:support}
+Only the four normalizer cosets $\mathcal{S}$, $\bar{X}\mathcal{S}$, $\bar{Y}\mathcal{S}$,
+$\bar{Z}\mathcal{S}$ can contribute, with coefficient magnitudes $1$, $|x|$, $|y|$, $|z|$
+respectively. The nonidentity support data are as follows.
+\begin{enumerate}
+\item No strings have weight one or two. Each triple has three strings, one in each nontrivial
+logical coset, with three distinct labels at each site.
+\item Each four-site support has three stabilizer strings, with distinct labels at every site.
+\item The weight-five tensor has 18 allowed entries, six in each nontrivial logical coset. In
+every flattening with three row sites and two column sites, the 18 row labels are distinct, and
+each of the nine column labels occurs twice. The paired cosets are $XY$, $XZ$, $YZ$, each three
+times. Within each pair the two row labels differ in all three sites.
+\end{enumerate}
+Here an allowed entry can vanish at particular logical coordinates.
+\end{lemma}
+
+\begin{proof}
+Any anticommuting string has vanishing expectation on the code. A commuting string acts as a
+logical Pauli or identity up to sign. The support assertions follow from the explicit
+enumeration in Appendix~\ref{app:certificate}.
+\end{proof}
+
+All one- and two-qubit reduced states are maximally mixed by Lemma~\ref{lem:support}; thus
+every pure codeword is AME(5,2). For a subsystem of size $k$ the nonzero spectrum is $2^{-r}$
+repeated $2^{r}$ times, with $r=\min(k,5-k)$. This is independent of the logical state, so
+every bipartite non-local magic value vanishes by Lemma~\ref{lem:zero}.
+
+In the original frame the identity contributes one, the ten triple supports contribute $10q$,
+the five four-site supports contribute 15, and the full support contributes $6q$.
+Equivalently, each normalizer coset has 16 elements. Hence
+\begin{equation}
+F(\psi_L)=16+16q,\qquad M_2(\psi_L)=-\log_2\frac{1+q}{2}.
+\label{eq:rawF}
+\end{equation}
+The remaining problem is to prove that no continuous change of the five Pauli frames can
+improve this value.
+
+\section{Exact global optimization and rigidity}
+
+\begin{theorem}[Optimal Pauli frames]\label{thm:main}
+For every pure logical codeword and arbitrary local rotations $R_1,\dots,R_5$, define
+\begin{equation}
+d_i=3-\sum_{a,b=1}^{3}(R_i)_{ab}^{4},\qquad D=\sum_{i=1}^{5}d_i.
+\label{eq:defect}
+\end{equation}
+The fourth moment after these rotations satisfies
+\begin{equation}
+F\le 16+16q-D/5.
+\label{eq:rigidity}
+\end{equation}
+Consequently $\MNL(\psi_L)=-\log_2[(1+q)/2]$, and the minimizing local unitaries are precisely
+products of single-qubit Cliffords, up to phases.
+\end{theorem}
+
+\begin{proof}
+For an arbitrary real matrix $A$,
+\begin{equation}
+\sum_{a,b}A_{ab}^{4}\le\bigl\|\diag(AA^{\tp})\bigr\|_2^{2}\le\bigl\|AA^{\tp}\bigr\|_F^{2}.
+\label{eq:basic}
+\end{equation}
+The first inequality expands the square of each squared row norm; the second discards
+off-diagonal entries. Both the singular values of a tensor flattening and its Gram matrix
+Frobenius norm are preserved under local rotations. Further, $d_i\ge 0$, since every row has
+unit squared norm, with equality only when each row has a single entry of modulus one.
+Orthogonality then makes the matrix a signed permutation, and a proper signed permutation is
+exactly the adjoint action of a single-qubit Clifford.
+
+\proofpart{Three-body contribution.}
+By Lemma~\ref{lem:support}, a one-site versus two-site flattening of each triple has singular
+values $|x|$, $|y|$, $|z|$. Equation~\eqref{eq:basic} bounds its fourth moment by $q$.
+Therefore
+\begin{equation}
+F_3\le 10q.
+\label{eq:F3}
+\end{equation}
+
+\proofpart{Four-body penalty.}
+Choose any four-site support $S$ and any two of its sites $i,j$. Flatten its tensor across
+these two versus the other two. Before rotation the three terms have coefficients of modulus
+one and mutually orthogonal column labels. After rotation the squared row norms, indexed by the
+two row sites, form the matrix $B_i\Pi B_j^{\tp}$, where $B_i=R_i\circ R_i$ (entrywise square)
+and $\Pi$ is a permutation matrix aligning the three terms. The column-side rotations do not
+affect these norms. Each $B_j$ is doubly stochastic and has spectral norm at most one (for
+instance by convexity over permutation matrices). Thus
+\begin{equation}
+F_S\le\bigl\|B_i\Pi B_j^{\tp}\bigr\|_F^{2}\le\|B_i\|_F^{2}=3-d_i.
+\label{eq:FS4}
+\end{equation}
+As $i$ was arbitrary, $F_S\le 3-\max_{i\in S}d_i$. Each site occurs in four of the five
+supports, so summing the support maxima gives at least
+$\sum_{|S|=4}\sum_{i\in S}d_i/4=D$. Hence
+\begin{equation}
+F_4\le 15-D.
+\label{eq:F4}
+\end{equation}
+
+\proofpart{Five-body gain.}
+Write $T$ for the unrotated full-support tensor flattened into a $27\times 9$ matrix across any
+three sites $i,j,k$ versus the other two. Its row Gram matrix $G=TT^{\tp}$ decomposes as
+$\Gd+\Go$ into diagonal and off-diagonal parts. Lemma~\ref{lem:support} gives
+\begin{align}
+\|\Gd\|_F^{2}&=6q,\label{eq:Gd}\\
+\|\Go\|_F^{2}&=6\bigl(x^{2}y^{2}+x^{2}z^{2}+y^{2}z^{2}\bigr)=3(1-q).\label{eq:Go}
+\end{align}
+Indeed each of the 18 rows has at most one nonzero entry, and every paired column contributes
+two symmetric off-diagonal entries. In particular Eq.~\eqref{eq:basic} yields
+$F_5\le 3(1+q)$, or $F_5-6q\le 2$.
+
+A tighter bound applies near Clifford frames. Every nonzero matrix element of $\Go$ differs in
+all three row-site indices. At each row site $i$, the linear map taking a matrix supported on
+off-diagonal entries to the diagonal after rotation has entries $R_{i,ua}R_{i,ub}$ indexed by
+$u$ and ordered pairs $a\ne b$. Its squared Frobenius norm is
+\begin{equation}
+\sum_{u,\,a\ne b}R_{i,ua}^{2}R_{i,ub}^{2}=3-\sum_{u,a}R_{i,ua}^{4}=d_i.
+\label{eq:mapnorm}
+\end{equation}
+Its operator norm is at most $\sqrt{d_i}$. On the tensor product of the three off-diagonal
+subspaces the diagonal-projection map is the tensor product of these maps. For
+$R=R_i\otimes R_j\otimes R_k$, this gives
+\begin{equation}
+\bigl\|\diag(R\,\Go R^{\tp})\bigr\|_2\le\sqrt{3(1-q)\,d_id_jd_k}.
+\label{eq:offdiag}
+\end{equation}
+For the diagonal part, orthogonal conjugation followed by diagonal projection is a contraction
+in Frobenius norm. The triangle inequality and Eq.~\eqref{eq:basic} therefore imply
+\begin{equation}
+F_5\le\Bigl(\sqrt{6q}+\sqrt{3(1-q)\,d_id_jd_k}\Bigr)^{2}.
+\label{eq:F5}
+\end{equation}
+Choose the three smallest $d_i$ and put $t=D/5$. Their arithmetic mean is at most $t$, so
+$d_id_jd_k\le t^{3}$. Using $q(1-q)\le 1/4$ and $3(1-q)\le 2$, we get
+\begin{equation}
+F_5-6q\le\min\bigl\{2,\ \sqrt{18}\,t^{3/2}+2t^{3}\bigr\}.
+\label{eq:F5min}
+\end{equation}
+
+\proofpart{Combine the bounds.}
+For $D\le 5/2$, one has $t\le 1/2$, so the second bound in Eq.~\eqref{eq:F5min} is at most
+$(3+1/2)t=0.7D$. Equations~\eqref{eq:F3} and~\eqref{eq:F4} then give $F\le 16+16q-0.3D$. For
+$D>5/2$ the first bound instead gives $F\le 16+16q-D+2\le 16+16q-D/5$. Both cases imply
+Eq.~\eqref{eq:rigidity}. The unrotated basis attains $16+16q$ by Eq.~\eqref{eq:rawF}. All
+products of local Cliffords attain it by Pauli permutation invariance, and any other product
+has $D>0$ and gives a strictly smaller moment. The logarithm in Eq.~\eqref{eq:F} converts
+maximization of $F$ to minimization of $M_2$, proving the result.
+\end{proof}
+
+\section{Consequences for AME states and the hierarchy}
+
+\begin{corollary}[Three-body formula]\label{cor:formula}
+Let $\psi$ be any five-qubit AME pure state. Choose any three-site subset $S$, and flatten its
+tensor of nonidentity Pauli correlations into a $3\times 9$ matrix $A_S$ using any one of those
+sites as the row index. Then
+\begin{equation}
+\boxed{\MNL(\psi)=-\log_2\!\left(\frac{1+\Tr\bigl[(A_SA_S^{\tp})^{2}\bigr]}{2}\right).}
+\label{eq:formula}
+\end{equation}
+The expression is independent of the triple, the row site and the local Pauli frames.
+\end{corollary}
+
+\begin{proof}
+Tan's classification~\cite{Tan2026} maps the state by one-site unitaries to a pure codeword.
+The three-body flattening there has squared singular values $x^{2}$, $y^{2}$, $z^{2}$ by
+Lemma~\ref{lem:support}. These are invariant under the left and right orthogonal actions
+induced by one-site unitaries, so $\Tr[(A_SA_S^{\tp})^{2}]=q$ in every frame.
+Theorem~\ref{thm:main} now gives the result.
+\end{proof}
+
+In particular, this formula does not require finding the LU transformation to the code, nor
+solving a continuous optimization. It requires the 27 full-support Pauli correlators of any one
+triple, not merely the eigenvalues of its density matrix. The range is $[0,\log_2(3/2)]$:
+minima occur on logical Pauli axes and maxima at $x^{2}=y^{2}=z^{2}=1/3$. This statement
+concerns the AME family, not the maximum over arbitrary five-qubit states.
+
+\begin{corollary}[Minimal hierarchy separation]\label{cor:separation}
+The smallest number of physical qubits for which every bipartite non-local magic value can
+vanish while global non-local magic is positive is five. In particular, the states
+\begin{equation}
+|{+_L}\rangle=\frac{|0_L\rangle+|1_L\rangle}{\sqrt{2}},\qquad
+|T_L\rangle=\frac{|0_L\rangle+e^{i\pi/4}|1_L\rangle}{\sqrt{2}}
+\label{eq:states}
+\end{equation}
+have identical indexed subsystem spectra and zero magic on every bipartition, but
+$\MNL({+_L})=0$ and $\MNL(T_L)=\log_2(4/3)$.
+\end{corollary}
+
+\begin{proof}
+The spectral and bipartite claims follow from the code's AME property; the two global values
+follow from Theorem~\ref{thm:main}, with $q=1$ and $q=1/2$. Theorem~\ref{thm:four} excludes
+smaller systems.
+\end{proof}
+
+\begin{corollary}[Exact extensive amplification]\label{cor:extensive}
+For any pure logical codeword $\psi_L$ and integer $m\ge 1$, $\psi_L^{\otimes m}$ has the same
+indexed subsystem spectra as ${+_L^{\otimes m}}$, zero bipartite magic on every physical cut,
+and
+\begin{equation}
+\MNL(\psi_L^{\otimes m})=m\log_2\frac{2}{1+q}.
+\label{eq:extensive}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+For a physical subset with $k_j$ sites in block $j$, the reduction is a product and has flat
+rank $2^{\sum_j\min(k_j,5-k_j)}$. Equation~\eqref{eq:F} is additive on tensor products since
+the Pauli moment factorizes; the sitewise optimization also factorizes across blocks.
+Theorem~\ref{thm:main} gives Eq.~\eqref{eq:extensive}.
+\end{proof}
+
+Choosing $q=1/3$ gives $m\log_2(3/2)$, or approximately 0.117 bits of global non-local magic
+per physical qubit. The tensor-product construction does not assert irreducible $5m$-party
+entanglement.
+
+\begin{corollary}[Exact fixed-spectrum evolution]\label{cor:dynamics}
+The weight-three Pauli Hamiltonian $H=-YIIYZ=g_1\bar{Z}$ generates the trajectory
+$|\psi(\phi)\rangle=e^{-i\phi H/2}|{+_L}\rangle$ (up to a global phase). Every subsystem
+spectrum and every bipartite non-local magic value is constant, whereas
+\begin{equation}
+\MNL(\psi(\phi))=-\log_2\!\left(1-\tfrac{1}{4}\sin^{2}(2\phi)\right).
+\label{eq:dynamics}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+On the code $H$ acts as logical $\bar{Z}$, so the logical state has coordinates
+$(\cos\phi,\sin\phi,0)$. The AME property and Theorem~\ref{thm:main} give the claims.
+\end{proof}
+
+\section{Discussion}
+
+The bipartite zero tests allow different grouped basis changes on each cut, whereas the global
+minimum asks for a single product of physical one-site frames. The five-qubit code makes this
+distinction quantitative. Its four-body stabilizer correlations penalize non-Clifford frame
+changes strongly enough to prevent any five-body enhancement from reducing the SRE. The minimum
+system-size theorem shows that this obstruction cannot occur on four or fewer pure qubits. The
+correlator formula locates the missing information in the tensor structure of a three-qubit
+reduction, rather than its spectrum.
+
+The results concern the order-two SRE and the fixed physical tensor decomposition. They do not
+solve the analogous optimization for other magic measures, for general stabilizer codes, or for
+arbitrary multipartite pure states. Recent exact bipartite results for stabilizer
+fidelity~\cite{Sierant2026,Viscardi2026} address a different measure and optimization domain. A
+natural further question is which codes admit a similar quantitative rigidity inequality and
+whether such inequalities can be derived from code parameters rather than individual Pauli
+support patterns.
+
+\section*{Code and data availability}
+
+% AUTHOR: the repository below is currently private. Make it public before submitting,
+% or referees will not be able to open the link.
+The scripts described here and their recorded outputs are available at
+\url{https://github.com/dlowzzxx/global-nonlocal-magic}. The script \texttt{verify.py}
+enumerates all $4^{5}$ phase-free strings and verifies every support and flattening. An
+optional numerical mode constructs signed coefficients, tests 1,000 random and near-identity
+rotation sets and runs 24 local numerical optimizations across three logical states. A separate
+\texttt{statevector\_check.py} constructs explicit codeword vectors and Pauli matrices and
+checks the spectra, correlation formula and rigidity bound on 40 sampled states and local
+frames. The numerical checks are supplementary; neither the proof nor its equality conditions
+depend on them.
+
+\section*{AI Use Disclosure}
+
+% AUTHOR: APS asks this section to say which tools were used, for what, and how you
+% directed and verified their output. The first two sentences are factual. The last two
+% are your statement: keep them only once they are true, and edit them to describe what
+% you actually did.
+OpenAI GPT-5.6 and GPT-6.2 were used in the original and revised work for literature triage,
+mathematical derivation, verification code and manuscript drafting. Anthropic Claude
+Fable~5.2 was used to review the proofs and the reference list, to prepare the \LaTeX{} source
+and to write \texttt{statevector\_check.py}. The author checked each step of the proofs and
+ran both verification scripts. The author takes full responsibility for the content of this
+article.
+
+\appendix
+
+\section{Finite certificate of Pauli support structure}\label{app:certificate}
+
+Overall signs of strings do not enter Lemma~\ref{lem:support}. The phase-free normalizer is the
+symplectic orthogonal complement of the four independent stabilizer generators, and has
+$2^{10-4}=64$ elements. The following list gives all its elements as cyclic orbits. The coset
+column labels the logical coset, not the sign of the coefficient. The cyclic shift preserves
+the phase-free stabilizer and logical cosets: the fifth cyclic generator is the product of the
+four given generators modulo phase, and the three logical strings are cyclically invariant.
+
+\begin{center}
+\begin{tabular}{ccc@{\qquad\quad}ccc}
+\toprule
+Representative & Coset & Orbit size & Representative & Coset & Orbit size\\
+\midrule
+$IIIII$ & $I$ & 1 & $XXXXX$ & $X$ & 1\\
+$XYXII$ & $Y$ & 5 & $YYYYY$ & $Y$ & 1\\
+$YZYII$ & $Z$ & 5 & $ZZZZZ$ & $Z$ & 1\\
+$ZXZII$ & $X$ & 5 & $XXZYZ$ & $Y$ & 5\\
+$XXIZI$ & $Z$ & 5 & $XYYXZ$ & $Z$ & 5\\
+$YYIXI$ & $X$ & 5 & $XYZZY$ & $X$ & 5\\
+$ZZIYI$ & $Y$ & 5 & & & \\
+$XZZXI$ & $I$ & 5 & & & \\
+$YXXYI$ & $I$ & 5 & & & \\
+$ZYYZI$ & $I$ & 5 & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each representative commutes with all four generators; its logical label is determined by
+commutation with $\bar{X}$ and $\bar{Z}$. The orbits are disjoint and sum to 64 elements, which
+proves completeness. The first two nontrivial support patterns and the four-body pattern give
+the first two parts of Lemma~\ref{lem:support} immediately by cyclic rotation.
+
+For the final part, every three-versus-two flattening is cyclically equivalent to one with row
+sites 123 or 124. In the table below the entry $ABC\,(L)$ means that row label $ABC$ occurs in
+logical coset $L$. The remaining column sites, in increasing order, are 45 and 35 respectively.
+
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Column label & Row sites 123 & Row sites 124\\
+\midrule
+$XX$ & $XXX(X)$, $ZYZ(Y)$ & $XXX(X)$, $YYZ(Z)$\\
+$XY$ & $YXZ(Z)$, $ZZY(X)$ & $XZY(Z)$, $ZXZ(Y)$\\
+$XZ$ & $XYY(Z)$, $YZX(Y)$ & $YZX(Y)$, $ZYY(X)$\\
+$YX$ & $YZZ(X)$, $ZXY(Z)$ & $XZZ(Y)$, $ZXY(Z)$\\
+$YY$ & $XZX(Z)$, $YYY(Y)$ & $YYY(Y)$, $ZZX(X)$\\
+$YZ$ & $XXZ(Y)$, $ZYX(X)$ & $XYX(Z)$, $YXZ(X)$\\
+$ZX$ & $XZY(Y)$, $YYX(Z)$ & $YZY(X)$, $ZYX(Y)$\\
+$ZY$ & $XYZ(X)$, $ZXX(Y)$ & $XYZ(X)$, $YXX(Z)$\\
+$ZZ$ & $YXY(X)$, $ZZZ(Z)$ & $XXY(Y)$, $ZZZ(Z)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each flattening has 18 distinct row labels. Within every pair all three row-site labels differ,
+and each coset pair occurs three times. This verifies all required discrete properties without
+relying on a numerical computation.
+
+\begin{thebibliography}{11}
+
+\bibitem{Leone2022}
+L. Leone, S. F. E. Oliviero, and A. Hamma, Stabilizer R\'enyi entropy,
+Phys. Rev. Lett. \textbf{128}, 050402 (2022).
+
+\bibitem{Cao2025}
+C. Cao, G. Cheng, A. Hamma, L. Leone, W. Munizzi, and S. F. E. Oliviero, Gravitational
+backreaction is magical, PRX Quantum \textbf{6}, 040375 (2025).
+
+\bibitem{Qian2025}
+D. Qian and J. Wang, Quantum nonlocal nonstabilizerness, Phys. Rev. A \textbf{111}, 052443
+(2025).
+
+\bibitem{Huang2026}
+X. Huang, G. Chen, and Y. Yao, Intrinsic spectral structure of bipartite nonlocal magic
+resource, arXiv:2606.24368 (2026).
+
+\bibitem{Ramadas2025}
+N. Ramadas and A. Lakshminarayan, Local unitary equivalence of absolutely maximally entangled
+states constructed from orthogonal arrays, J. Phys. A: Math. Theor. \textbf{58}, 125301 (2025).
+
+\bibitem{Tan2026}
+I. Tan, Classification of five-qubit absolutely maximally entangled states,
+arXiv:2507.02185v4 (2026).
+
+\bibitem{Malvimat2026}
+V. Malvimat, M. Sarkis, Y. Suk, and J. Yoon, Multipartite mutual stabilizer R\'enyi entropy
+and the Sachdev-Ye-Kitaev model, Phys. Rev. D \textbf{114}, 106013 (2026).
+
+\bibitem{Higuchi2000}
+A. Higuchi and A. Sudbery, How entangled can two couples get?, Phys. Lett. A \textbf{273},
+213 (2000).
+
+\bibitem{Laflamme1996}
+R. Laflamme, C. Miquel, J. P. Paz, and W. H. Zurek, Perfect quantum error correcting code,
+Phys. Rev. Lett. \textbf{77}, 198 (1996).
+
+\bibitem{Sierant2026}
+P. Sierant, Exact quantification of nonlocal magic, arXiv:2608.28563 (2026).
+
+\bibitem{Viscardi2026}
+M. Viscardi, L. Leone, and A. Hamma, Non-local magic: closed-form solution and equivalence
+with magic of purification, arXiv:2609.04119 (2026).
+
+\end{thebibliography}
+
+\end{document}
