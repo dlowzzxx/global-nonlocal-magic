@@ -22,9 +22,7 @@ smallest system where that can happen.
 | File | What it is |
 | --- | --- |
 | `paper/global_nonlocal_magic.tex` | Manuscript source (REVTeX 4.2). Build with `tectonic paper/global_nonlocal_magic.tex`, or `pdflatex` twice. |
-| `paper/global_nonlocal_magic.pdf` | Current manuscript, built from the source above. |
-| `global_nonlocal_magic_revised.pdf` | Earlier draft, kept for reference. It predates the source, which updates two references and the code and AI-use statements. |
-| `verify.py` | Exact certificate of the Pauli support structure (Lemma 3, Appendix A), standard library only. `--numeric` adds a floating-point stress test of the bounds (needs NumPy and SciPy). |
+| `paper/global_nonlocal_magic.pdf` | Current manuscript, built from the source above. || `verify.py` | Exact certificate of the Pauli support structure (Lemma 3, Appendix A), standard library only. `--numeric` adds a floating-point stress test of the bounds (needs NumPy and SciPy). |
 | `verification.txt` | Recorded output of `python verify.py --numeric`. |
 | `statevector_check.py` | Independent check with explicit 32-component codeword vectors, 2x2 unitaries and all 1024 Pauli expectation values. Standard library only. |
 | `statevector_check.txt` | Recorded output of `python statevector_check.py`. |
