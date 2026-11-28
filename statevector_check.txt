@@ -1,0 +1,6 @@
+PASS: explicit codewords are stabilized by all four generators.
+PASS: 40 sampled logical states and local frames: flat spectra on all 30 subsystems, three-body formula, per-support bounds, rigidity bound.
+      smallest observed (16 + 16q - F) / D = 2.7153  (the theorem guarantees >= 0.2).
+PASS: +_L: q = 1.000000000000, M2 in the code frame = 0.000000000000.
+PASS: T_L: q = 0.500000000000, M2 in the code frame = 0.415037499279.
+PASS: H = -YIIYZ acts as logical Z; Eq. (23) holds at 13 angles with flat spectra throughout.

@@ -1,0 +1,5 @@
+PASS: normalizer, all 15 weight-three/four supports, all 10 weight-five flattenings.
+PASS: 1000 random/near-identity rotations, robust upper bound; largest raw excess -1.59e-06.
+Optimization: [0.70710678 0.70710678 0.        ] raw= 24.0 best= 23.999999999998074 worst= 23.999999969766563
+Optimization: [0.57735027 0.57735027 0.57735027] raw= 21.333333333333336 best= 21.333333333332764 worst= 21.33333329504306
+Optimization: [0.26726124 0.53452248 0.80178373] raw= 24.000000000000004 best= 23.999999999999822 worst= 23.999999996435676
